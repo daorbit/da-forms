@@ -52,8 +52,8 @@ export const theme = createTheme({
       '#aeaeb2', '#86868b', '#48484a', '#333336', '#1d1d1f',
     ],
     emerald: [
-      '#e6f0fd', '#cce2fb', '#99c5f6', '#66a8f1', '#338ced',
-      '#1a7fe8', '#0071e3', '#0066cc', '#0058b0', '#00305f',
+      '#eef2ff', '#e0e7ff', '#c7d2fe', '#a5b4fc', '#818cf8',
+      '#7275f4', '#6366f1', '#4f46e5', '#4338ca', '#312e81',
     ],
     dark: [
       '#d1d1d6', '#aeaeb2', '#8e8e93', '#636366', '#333336',
@@ -158,6 +158,7 @@ export const theme = createTheme({
                 '--button-hover': 'var(--cta-hover)',
                 '--button-color': 'var(--cta-fg)',
                 '--button-hover-color': 'var(--cta-fg)',
+                '--button-bd': 'var(--cta-bd)',
               },
             }
           : { root: {} },
@@ -172,6 +173,7 @@ export const theme = createTheme({
                 '--ai-hover': 'var(--cta-hover)',
                 '--ai-color': 'var(--cta-fg)',
                 '--ai-hover-color': 'var(--cta-fg)',
+                '--ai-bd': 'var(--cta-bd)',
               },
             }
           : { root: {} },

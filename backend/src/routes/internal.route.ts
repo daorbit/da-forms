@@ -5,6 +5,7 @@ import { requireBearerSecret } from '../middleware/require-bearer-secret.js';
 import { purgeWorkspace } from '../services/workspace-purge.service.js';
 import { leadContacts, leadSources } from '../services/campaignLeads.service.js';
 import { emailStatus, sendEmailBatch } from '../services/campaignMail.service.js';
+import { revenueAttribution, revenueWindow } from '../services/revenueAttribution.service.js';
 
 export const internalRouter = Router();
 
@@ -29,6 +30,18 @@ internalRouter.post(
   '/workspaces/:workspaceId/leads/contacts',
   asyncHandler(async (req, res) => {
     res.json({ contacts: await leadContacts(String(req.params.workspaceId), req.body?.formIds) });
+  })
+);
+
+internalRouter.post(
+  '/workspaces/:workspaceId/revenue',
+  asyncHandler(async (req, res) => {
+    const range = revenueWindow(req.body?.since, req.body?.until);
+    if (!range) {
+      res.status(400).json({ error: 'Invalid date range' });
+      return;
+    }
+    res.json(await revenueAttribution(String(req.params.workspaceId), range.start, range.end, req.body?.emails));
   })
 );
 

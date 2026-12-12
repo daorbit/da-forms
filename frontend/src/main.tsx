@@ -23,8 +23,10 @@ import { readHostTheme } from '@/app/themeParams';
 import { applyHostTokens } from '@/app/hostTokens';
 import { BOOT_SEARCH } from '@/lib/bootParams';
 import { installStaleChunkReload } from '@/lib/staleChunkReload';
+import { startHostReady } from '@/lib/hostReady';
 
 installStaleChunkReload();
+startHostReady();
 
 const host = readHostTheme(BOOT_SEARCH);
 applyHostTokens(host);

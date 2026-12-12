@@ -21,6 +21,7 @@ import { handlePlanLimit, type PlanLimitInfo } from './planLimit';
 import type { GeneratedForm } from './generatedForm';
 import type { EditOp, EditSnapshot } from './editOps';
 import { workspaceToken, refreshWorkspaceToken, ensureWorkspaceToken } from './workspaceToken';
+import { trackHostRequest } from './hostReady';
 import type { AnalyticsRange, FormsAnalytics } from '@/types/formsAnalytics';
 
 const BASE_URL = import.meta.env.VITE_API_URL ?? '/api';
@@ -56,7 +57,11 @@ function raise(err: ApiError): never {
 }
 
  
-async function request<T>(path: string, init?: RequestInit, isRetry = false): Promise<T> {
+function request<T>(path: string, init?: RequestInit, isRetry = false): Promise<T> {
+  return trackHostRequest(() => send<T>(path, init, isRetry));
+}
+
+async function send<T>(path: string, init?: RequestInit, isRetry = false): Promise<T> {
   const needsToken = path.startsWith('/workspaces/');
  
   const token = needsToken ? await ensureWorkspaceToken() : '';

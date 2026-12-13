@@ -1,3 +1,4 @@
+import type { Types } from 'mongoose';
 import { FormModel } from '../models/form.model.js';
 import { SubmissionModel } from '../models/submission.model.js';
 import { NOT_TRACKED } from '../lib/attribution.js';
@@ -89,7 +90,7 @@ function cleanEmails(emails: unknown) {
   return [...unique].slice(0, MAX_EMAILS);
 }
 
-async function sourceGroups(formIds: unknown[], start: Date, end: Date) {
+async function sourceGroups(formIds: Types.ObjectId[], start: Date, end: Date) {
   const rows = await SubmissionModel.find({
     formId: { $in: formIds },
     status: 'complete',
@@ -117,7 +118,7 @@ async function sourceGroups(formIds: unknown[], start: Date, end: Date) {
   return { groups: [...groups.values()], truncated: rows.length >= MAX_ROWS };
 }
 
-async function firstTouches(forms: { _id: unknown; fields?: Parameters<typeof contactFields>[0] }[], emails: string[]) {
+async function firstTouches(forms: { _id: Types.ObjectId; fields?: Parameters<typeof contactFields>[0] }[], emails: string[]) {
   const touches = new Map<string, RevenueSource & { at: number }>();
   if (!emails.length) return touches;
 

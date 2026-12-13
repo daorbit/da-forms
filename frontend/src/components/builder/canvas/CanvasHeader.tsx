@@ -49,9 +49,9 @@ export function CanvasHeader({
         />
       </Title>
       <Text
-        size="sm"
+        size="md"
         ta={align}
-        mt={6}
+        mt={8}
         c={textColor ? undefined : 'dimmed'}
         style={textColor ? { color: textColor, opacity: 0.75 } : undefined}
       >
@@ -59,7 +59,7 @@ export function CanvasHeader({
           multiline
           value={description ?? ''}
           onChange={onDescriptionChange}
-          placeholder="Add a description (optional)"
+          placeholder="Add a description"
           ariaLabel="Form description"
         />
       </Text>

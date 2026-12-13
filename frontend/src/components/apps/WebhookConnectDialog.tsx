@@ -8,10 +8,8 @@ import {
   TextInput,
   PasswordInput,
   Button,
-  Alert,
   Badge,
   Center,
-  ThemeIcon,
   Skeleton,
   ActionIcon,
 } from '@mantine/core';
@@ -19,8 +17,8 @@ import {
   CircleCheckIcon,
   CircleDashedIcon,
   CircleXIcon,
+  InfoIcon,
   Link2Icon,
-  TriangleAlertIcon,
   UnplugIcon,
   WebhookIcon,
   XIcon,
@@ -29,6 +27,7 @@ import type { WebhookSettings } from '@/types';
 import { getWebhookApp } from '@/lib/api';
 
 import classes from '../builder/PaymentsModal.module.css';
+import wc from './WebhookConnectDialog.module.css';
 
 interface Props {
   opened: boolean;
@@ -47,7 +46,6 @@ const SAMPLE_PAYLOAD = `{
   "data": { "Name": "Ada Lovelace", "Email": "ada@example.com" }
 }`;
 
- 
 export function WebhookConnectDialog({
   opened,
   workspaceId,
@@ -108,7 +106,6 @@ export function WebhookConnectDialog({
         </Center>
       ) : (
         <Group h="100%" gap={0} align="stretch" wrap="nowrap" className={`${classes.shell} ${classes.formFirst}`}>
-          {/* ---- Left panel: identity + status ---- */}
           <Box className={classes.panel}>
             <Group px={20} wrap="nowrap" className={classes.panelHeader} align="center">
               <WebhookIcon size={26} />
@@ -121,7 +118,7 @@ export function WebhookConnectDialog({
                   automation app
                 </Text>
                 {webhook.enabled ? (
-                  <Badge color="teal" variant="light" radius="sm">
+                  <Badge color="green" variant="light" radius="sm">
                     Connected
                   </Badge>
                 ) : webhook.url ? (
@@ -139,13 +136,9 @@ export function WebhookConnectDialog({
                 {checklist.map((c) => (
                   <Group key={c.label} gap="sm" wrap="nowrap">
                     {c.done ? (
-                      <ThemeIcon color="teal" size="sm" radius="xl" variant="light">
-                        <CircleCheckIcon size={14} />
-                      </ThemeIcon>
+                      <CircleCheckIcon size={16} className={wc.check} data-done />
                     ) : (
-                      <ThemeIcon color="gray" size="sm" radius="xl" variant="light">
-                        <CircleDashedIcon size={14} />
-                      </ThemeIcon>
+                      <CircleDashedIcon size={16} className={wc.check} />
                     )}
                     <Text size="sm" c={c.done ? undefined : 'dimmed'}>
                       {c.label}
@@ -157,7 +150,7 @@ export function WebhookConnectDialog({
               {webhook.lastAttemptAt && (
                 <Group gap={6} wrap="nowrap" mt="md">
                   {webhook.lastStatus === 'ok' ? (
-                    <CircleCheckIcon size={14} color="var(--mantine-color-teal-6)" />
+                    <CircleCheckIcon size={14} className={wc.check} data-done />
                   ) : (
                     <CircleXIcon size={14} color="var(--mantine-color-red-6)" />
                   )}
@@ -177,7 +170,6 @@ export function WebhookConnectDialog({
             </Group>
           </Box>
 
-          {/* ---- Right pane: the form ---- */}
           <Box className={classes.pane}>
             <Group px={28} className={classes.paneHeader} align="center" justify="space-between">
               <Text fw={600}>Connect webhook — {formName}</Text>
@@ -196,51 +188,31 @@ export function WebhookConnectDialog({
                   </Text>
 
                   {appEnabled === false && (
-                    <Alert
-                      variant="light"
-                      color="orange"
-                      icon={<UnplugIcon size={16} />}
-                      title="Webhooks are off for this workspace"
-                    >
-                      <Stack gap="sm">
-                        <Text size="sm">
-                          Turn on Webhook in Quantalog Apps first — a URL and
-                          secret saved here will not deliver anything until it is on.
-                        </Text>
-                        <Button
-                          variant="default"
-                          size="compact-sm"
-                          onClick={onOpenIntegrations}
-                          style={{ alignSelf: 'flex-start' }}
-                        >
+                    <div className={wc.notice}>
+                      <span className={wc.noticeIcon}>
+                        <UnplugIcon size={16} />
+                      </span>
+                      <div className={wc.noticeBody}>
+                        <span className={wc.noticeTitle}>Webhooks are off for this workspace</span>
+                        <span className={wc.noticeText}>
+                          Turn on Webhook in Quantalog Apps first. A URL and secret saved here won&apos;t
+                          deliver anything until it is on.
+                        </span>
+                        <Button variant="default" size="compact-sm" onClick={onOpenIntegrations} className={wc.noticeAction}>
                           Open Apps
                         </Button>
-                      </Stack>
-                    </Alert>
+                      </div>
+                    </div>
                   )}
 
-                  <Group gap="xs" wrap="nowrap">
-                    <Box
-                      style={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: '50%',
-                        flexShrink: 0,
-                        backgroundColor: webhook.enabled
-                          ? 'var(--mantine-color-teal-6)'
-                          : webhook.url
-                            ? 'var(--mantine-color-orange-6)'
-                            : 'var(--mantine-color-dimmed)',
-                      }}
-                    />
-                    <Text size="xs" c={webhook.enabled ? undefined : 'dimmed'}>
-                      {webhook.enabled
-                        ? 'Live — every submission on this form is sent'
-                        : webhook.url
-                          ? 'Saved but off — nothing sent yet'
-                          : 'Not connected — nothing sent yet'}
-                    </Text>
-                  </Group>
+                  <div className={wc.status} data-state={webhook.enabled ? 'live' : webhook.url ? 'saved' : 'off'}>
+                    <span className={wc.statusDot} />
+                    {webhook.enabled
+                      ? 'Live — every submission on this form is sent'
+                      : webhook.url
+                        ? 'Saved but off — nothing sent yet'
+                        : 'Not connected — nothing sent yet'}
+                  </div>
 
                   <Stack gap="sm">
                     <TextInput
@@ -249,6 +221,7 @@ export function WebhookConnectDialog({
                       value={url}
                       onChange={(e) => setUrl(e.currentTarget.value)}
                       disabled={appEnabled === false}
+                      classNames={{ input: wc.input }}
                     />
                     <PasswordInput
                       label="Signing secret"
@@ -261,6 +234,7 @@ export function WebhookConnectDialog({
                       value={secret}
                       onChange={(e) => setSecret(e.currentTarget.value)}
                       disabled={appEnabled === false}
+                      classNames={{ input: wc.input }}
                     />
                   </Stack>
 
@@ -283,15 +257,18 @@ export function WebhookConnectDialog({
                     </Button>
                   </Group>
 
-                  <Alert variant="light" color="gray" icon={<TriangleAlertIcon size={16} />}>
-                    Delivery is fire-and-forget — it never blocks a respondent&apos;s submit, and
-                    there is no retry queue behind it. The status above reflects only the most
-                    recent attempt.
-                  </Alert>
+                  <div className={wc.sample}>
+                    <div className={wc.sampleHead}>Sample payload</div>
+                    <pre className={wc.sampleCode}>{SAMPLE_PAYLOAD}</pre>
+                  </div>
 
-                  <Text size="xs" c="dimmed" component="pre" style={{ whiteSpace: 'pre-wrap', fontFamily: 'monospace' }}>
-                    {SAMPLE_PAYLOAD}
-                  </Text>
+                  <div className={wc.note}>
+                    <InfoIcon size={14} className={wc.noteIcon} />
+                    <span>
+                      Delivery is fire-and-forget. It never blocks a respondent&apos;s submit, and there is no
+                      retry queue behind it. The status above shows only the most recent attempt.
+                    </span>
+                  </div>
                 </Stack>
               </Box>
             </Box>

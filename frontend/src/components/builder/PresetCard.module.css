@@ -18,29 +18,33 @@
   padding-top: 12px;
   border-radius: 12px;
   overflow: hidden;
+}
+
+.swatch::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  pointer-events: none;
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent);
   transition: box-shadow 160ms ease;
 }
 
-.card:hover .swatch {
+.card:hover .swatch::after {
   box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--text) 28%, transparent);
 }
 
-.card[data-selected='true'] .swatch {
-  box-shadow:
-    inset 0 0 0 1px color-mix(in srgb, var(--text) 10%, transparent),
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--accent);
+.card[data-selected='true'] .swatch::after {
+  box-shadow: inset 0 0 0 2px var(--accent);
 }
 
 .card:focus-visible {
   outline: none;
 }
 
-.card:focus-visible .swatch {
-  box-shadow:
-    0 0 0 2px var(--surface),
-    0 0 0 4px var(--border-strong);
+.card:focus-visible .swatch::after {
+  box-shadow: inset 0 0 0 2px var(--border-strong);
 }
 
 .miniCard {
@@ -89,22 +93,21 @@
   border-radius: 999px;
 }
 
-.check {
-  position: absolute;
-  top: 7px;
-  right: 7px;
+.labelRow {
   display: flex;
   align-items: center;
-  justify-content: center;
-  width: 20px;
-  height: 20px;
-  border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--accent-contrast);
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
+  gap: 5px;
+  min-width: 0;
+  margin-top: 8px;
+}
+
+.check {
+  flex-shrink: 0;
+  color: var(--accent);
 }
 
 .label {
+  min-width: 0;
   color: var(--text-2);
 }
 
@@ -112,6 +115,6 @@
   color: var(--text);
 }
 
-[data-motion='off'] .swatch {
+[data-motion='off'] .swatch::after {
   transition: none;
 }

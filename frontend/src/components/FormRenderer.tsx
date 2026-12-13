@@ -502,14 +502,14 @@ export function FormRenderer({
               className={skinClasses.title}
               size={titleSize(theme)}
               ta={headerAlign ?? 'center'}
-              mb={theme?.titleSize ? 8 : 4}
+              mb={8}
               c={textColor}
             >
               {title || 'Untitled form'}
             </Title>
             {description && (
               <Text
-                size="sm"
+                size="md"
                 ta={headerAlign ?? 'center'}
                 mb="lg"
                 c={textColor ? undefined : 'dimmed'}

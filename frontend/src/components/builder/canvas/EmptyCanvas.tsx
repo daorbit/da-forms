@@ -1,5 +1,5 @@
 import type { ReactNode, SyntheticEvent } from 'react';
-import { LayoutTemplateIcon, PlusIcon } from 'lucide-react';
+import { ChevronRightIcon, LayoutTemplateIcon, PlusIcon } from 'lucide-react';
 import type { FieldType } from '@/types';
 import { paletteByType } from '@/lib/fieldPalette';
 import { formTemplates } from '@/lib/templates';
@@ -21,23 +21,23 @@ function stop(e: SyntheticEvent) {
   e.stopPropagation();
 }
 
-function Choice({ icon, title, body, aside, onPick }: { icon: ReactNode; title: string; body: string; aside?: ReactNode; onPick: () => void }) {
+function StartRow({ icon, title, body, aside, onPick }: { icon: ReactNode; title: string; body: string; aside: ReactNode; onPick: () => void }) {
   return (
     <button
       type="button"
-      className={classes.choice}
+      className={classes.row}
       onPointerDown={stop}
       onClick={(e) => {
         stop(e);
         onPick();
       }}
     >
-      <span className={classes.choiceTop}>
-        <span className={classes.choiceIcon}>{icon}</span>
-        {aside}
+      <span className={classes.rowIcon}>{icon}</span>
+      <span className={classes.rowText}>
+        <span className={classes.rowTitle}>{title}</span>
+        <span className={classes.rowBody}>{body}</span>
       </span>
-      <span className={classes.choiceTitle}>{title}</span>
-      <span className={classes.choiceBody}>{body}</span>
+      <span className={classes.rowAside}>{aside}</span>
     </button>
   );
 }
@@ -56,50 +56,57 @@ export function EmptyCanvas({ isOver, onAskAi, onOpenInsert, onOpenTemplates, on
 
   return (
     <div className={classes.root}>
-      <div className={classes.intro}>
-        <p className={classes.title}>Start your form</p>
-        <p className={classes.lead}>Pick a starting point. Everything can be changed later.</p>
-      </div>
+      <section className={classes.section}>
+        <span className={classes.label}>Start with</span>
+        <div className={classes.group}>
+          <StartRow
+            icon={<PlusIcon size={17} strokeWidth={2.2} />}
+            title="Add a question"
+            body="Search every field type"
+            aside={<kbd className={classes.kbd}>/</kbd>}
+            onPick={onOpenInsert}
+          />
+          <StartRow
+            icon={<LayoutTemplateIcon size={17} strokeWidth={1.9} />}
+            title="Use a template"
+            body={`${TEMPLATE_COUNT} ready-made forms`}
+            aside={<ChevronRightIcon size={16} />}
+            onPick={onOpenTemplates}
+          />
+          <StartRow
+            icon={<OrbitMark size={20} />}
+            title="Build with Orbit"
+            body="Describe your form in a sentence"
+            aside={<ChevronRightIcon size={16} />}
+            onPick={onAskAi}
+          />
+        </div>
+      </section>
 
-      <div className={classes.choices}>
-        <Choice
-          icon={<PlusIcon size={18} strokeWidth={2.2} />}
-          title="Add a question"
-          body="Search every field type"
-          aside={<kbd className={classes.kbd}>/</kbd>}
-          onPick={onOpenInsert}
-        />
-        <Choice
-          icon={<LayoutTemplateIcon size={18} strokeWidth={1.9} />}
-          title="Use a template"
-          body={`${TEMPLATE_COUNT} ready-made forms`}
-          onPick={onOpenTemplates}
-        />
-        <Choice icon={<OrbitMark size={22} />} title="Build with Orbit" body="Describe it in a sentence" onPick={onAskAi} />
-      </div>
-
-      <div className={classes.quick}>
-        <span className={classes.quickLabel}>Quick add</span>
-        {QUICK.map((type) => {
-          const item = paletteByType[type];
-          const Icon = item.icon;
-          return (
-            <button
-              key={type}
-              type="button"
-              className={classes.chip}
-              onPointerDown={stop}
-              onClick={(e) => {
-                stop(e);
-                onQuickAdd(type);
-              }}
-            >
-              <Icon size={13} strokeWidth={2} />
-              {item.label}
-            </button>
-          );
-        })}
-      </div>
+      <section className={classes.section}>
+        <span className={classes.label}>Common questions</span>
+        <div className={classes.quick}>
+          {QUICK.map((type) => {
+            const item = paletteByType[type];
+            const Icon = item.icon;
+            return (
+              <button
+                key={type}
+                type="button"
+                className={classes.chip}
+                onPointerDown={stop}
+                onClick={(e) => {
+                  stop(e);
+                  onQuickAdd(type);
+                }}
+              >
+                <Icon size={14} strokeWidth={1.9} />
+                {item.label}
+              </button>
+            );
+          })}
+        </div>
+      </section>
     </div>
   );
 }

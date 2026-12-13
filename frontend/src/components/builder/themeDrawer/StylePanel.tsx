@@ -91,7 +91,7 @@ export function StylePanel({ theme, onChange }: Props) {
         </SettingRow>
         <SettingRow label="Title size">
           <Segmented
-            value={theme.titleSize ?? 'sm'}
+            value={theme.titleSize ?? 'md'}
             onChange={(value) => onChange({ titleSize: value })}
             data={[
               { value: 'sm', label: 'S' },

@@ -43,15 +43,13 @@ export function PresetCard({ preset, selected, onSelect }: Props) {
             style={{ backgroundColor: t.accentColor }}
           />
         </span>
-        {selected && (
-          <span className={classes.check}>
-            <CheckIcon size={12} strokeWidth={3} />
-          </span>
-        )}
       </span>
-      <Text size="xs" fw={selected ? 600 : 500} mt={7} lineClamp={1} className={classes.label}>
-        {preset.name}
-      </Text>
+      <span className={classes.labelRow}>
+        <Text size="xs" fw={selected ? 600 : 500} lineClamp={1} className={classes.label}>
+          {preset.name}
+        </Text>
+        {selected && <CheckIcon size={13} strokeWidth={2.6} className={classes.check} />}
+      </span>
     </button>
   );
 }

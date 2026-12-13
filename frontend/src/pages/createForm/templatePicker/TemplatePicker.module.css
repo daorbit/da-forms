@@ -238,7 +238,7 @@
 }
 
 .canvas {
-  background-color: var(--shell);
+  background-color: var(--bg);
   background-image: radial-gradient(color-mix(in srgb, var(--text) 9%, transparent) 1px, transparent 1px);
   background-size: 18px 18px;
 }

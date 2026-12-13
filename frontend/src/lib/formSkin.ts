@@ -50,8 +50,8 @@ export function containerWidth(theme?: FormTheme): number | undefined {
   return theme?.cardWidth ? CARD_WIDTH[theme.cardWidth] : undefined;
 }
 
-export function titleSize(theme?: FormTheme): number | undefined {
-  return theme?.titleSize ? TITLE_SIZE[theme.titleSize] : undefined;
+export function titleSize(theme?: FormTheme): number {
+  return TITLE_SIZE[theme?.titleSize ?? 'md'];
 }
 
 export function buttonVariant(theme?: FormTheme): 'filled' | 'light' | 'outline' {

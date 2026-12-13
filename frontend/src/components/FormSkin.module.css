@@ -10,6 +10,11 @@
   padding-inline: 0;
 }
 
+.title {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
 .skin[data-title-size='lg'] .title,
 .skin[data-title-size='xl'] .title {
   letter-spacing: -0.022em;

@@ -18,7 +18,7 @@
 
 .inline::placeholder {
   color: inherit;
-  opacity: 0.38;
+  opacity: 0.45;
 }
 
 .inline:hover {

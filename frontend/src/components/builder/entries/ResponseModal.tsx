@@ -6,7 +6,7 @@ import { PanelDrawer } from '@/components/ui/PanelDrawer';
 import panel from '@/components/ui/PanelDrawer.module.css';
 import { relativeTime } from '@/lib/relativeTime';
 import { respondentIdentity } from '@/lib/respondent';
-import { downloadSubmissionPdf } from '@/lib/submissionPdf';
+import { downloadSubmissionPdf } from '@/lib/downloadSubmissionPdf';
 import { stageOf } from '@/lib/stages';
 import type { Form, Submission } from '@/types';
 import { FileTypeIcon } from './fileTypeIcon';
@@ -134,7 +134,7 @@ export function ResponseModal({
             <Button
               variant="default"
               leftSection={<FileTypeIcon fileName="response.pdf" size={16} />}
-              onClick={() => downloadSubmissionPdf(form?.title ?? '', columns, viewing)}
+              onClick={() => void downloadSubmissionPdf(form?.title ?? '', columns, viewing)}
             >
               PDF
             </Button>

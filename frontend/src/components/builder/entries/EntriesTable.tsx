@@ -2,7 +2,7 @@ import { Checkbox, Table, Tooltip } from '@mantine/core';
 import { useMediaQuery } from '@mantine/hooks';
 import { InboxIcon, Share2Icon } from 'lucide-react';
 import type { Form, FormField, Submission } from '@/types';
-import { downloadSubmissionPdf } from '@/lib/submissionPdf';
+import { downloadSubmissionPdf } from '@/lib/downloadSubmissionPdf';
 import { relativeTime } from '@/lib/relativeTime';
 import { identityFieldIds } from '@/lib/respondent';
 import { valueFields } from '@/lib/fieldTree';
@@ -81,7 +81,7 @@ export function EntriesTable({
   const allSelected = submissions.length > 0 && submissions.every((s) => selected.has(s._id));
   const someSelected = !allSelected && submissions.some((s) => selected.has(s._id));
   const mobile = useMediaQuery('(max-width: 48em)') ?? false;
-  const downloadPdf = (submission: Submission) => downloadSubmissionPdf(form?.title ?? '', columns, submission);
+  const downloadPdf = (submission: Submission) => void downloadSubmissionPdf(form?.title ?? '', columns, submission);
 
   if (submissions.length === 0 && !loading) {
     return (

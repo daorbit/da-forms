@@ -43,7 +43,7 @@ import {
 import { contrastOn } from '@/lib/formTheme';
 import { SignaturePad } from '@/components/SignaturePad';
 import { MatrixInput } from '@/components/MatrixInput';
-import { RankingInput } from '@/components/RankingInput';
+import { LazyRankingInput } from '@/components/LazyRankingInput';
 import { RepeaterInput } from '@/components/RepeaterInput';
 import { BookingInput } from '@/components/booking/BookingInput';
 import { countryOptions } from '@/lib/countries';
@@ -1075,7 +1075,7 @@ export function FieldControl({
               {label}
             </Text>
           )}
-          <RankingInput
+          <LazyRankingInput
             options={field.options ?? []}
             value={value}
             onChange={onChange}

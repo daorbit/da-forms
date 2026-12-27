@@ -20,7 +20,7 @@ function stepsOf(data: FormsAnalytics): Step[] {
   return steps;
 }
 
-export function FunnelCard({ data }: { data: FormsAnalytics }) {
+export function FunnelCard({ data, sampleNote }: { data: FormsAnalytics; sampleNote?: string }) {
   const steps = stepsOf(data);
   const top = Math.max(1, steps[0].value);
   const dropTotal = data.dropOff.reduce((n, d) => n + d.abandoned, 0);
@@ -28,6 +28,7 @@ export function FunnelCard({ data }: { data: FormsAnalytics }) {
   return (
     <AnalyticsCard
       title="Funnel"
+      sampleNote={sampleNote}
       subtitle={data.partialsEnabled ? 'From first view to a finished response' : 'Turn on autosave to see where people stop'}
     >
       <div className={classes.funnel}>

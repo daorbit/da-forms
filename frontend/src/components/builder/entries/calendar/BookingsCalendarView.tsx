@@ -30,6 +30,7 @@ interface Props {
   skeleton?: boolean;
   legend?: ReactNode;
   emptyHint?: string;
+  shortcuts?: boolean;
   onOpen: (event: BookingEvent) => void;
   onPeriod?: (from: Date, to: Date) => void;
 }
@@ -44,7 +45,16 @@ function ShortcutHint() {
   );
 }
 
-export function BookingsCalendarView({ events, loading, skeleton, legend, emptyHint, onOpen, onPeriod }: Props) {
+export function BookingsCalendarView({
+  events,
+  loading,
+  skeleton,
+  legend,
+  emptyHint,
+  shortcuts = true,
+  onOpen,
+  onPeriod,
+}: Props) {
   const [cursor, setCursor] = useState(() => new Date());
   const [scope, setScope] = useState<CalendarScope>('month');
 
@@ -61,11 +71,14 @@ export function BookingsCalendarView({ events, loading, skeleton, legend, emptyH
     onPeriod(from, to);
   }, [firstKey, lastKey]);
 
-  useCalendarShortcuts({
-    onToday: () => setCursor(new Date()),
-    onStep: (direction) => setCursor((c) => stepCursor(c, scope, direction)),
-    onScope: setScope,
-  });
+  useCalendarShortcuts(
+    {
+      onToday: () => setCursor(new Date()),
+      onStep: (direction) => setCursor((c) => stepCursor(c, scope, direction)),
+      onScope: setScope,
+    },
+    shortcuts,
+  );
 
   const inView = days.reduce((sum, day) => sum + (day.inMonth || scope === 'week' ? byDay.get(day.key)?.length ?? 0 : 0), 0);
   const label = periodLabel(scope, cursor, days);

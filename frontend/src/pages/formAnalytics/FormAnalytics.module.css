@@ -142,7 +142,7 @@
 .trend {
   width: 100%;
   height: 260px;
-  color: var(--metric-blue);
+  color: var(--accent);
 }
 
 .trend :global(.recharts-cartesian-grid line) {

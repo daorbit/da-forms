@@ -9,23 +9,15 @@ import { UpdatedAgo } from '@/components/ui/UpdatedAgo';
 import { ExportButton } from '@/components/ui/ExportButton';
 import { useRememberedParams } from '@/hooks/useRememberedParams';
 import { exportInsightsCsv } from './analyticsExport';
-import { InsightsEmpty } from './InsightsEmpty';
+import { AnalyticsLoadError } from './AnalyticsLoadError';
+import { InsightsDashboard } from './InsightsDashboard';
 import { HostNotificationsBell } from '@/components/HostNotificationsBell';
 import { IS_EMBEDDED } from '@/lib/bootParams';
 import { useWorkspaceId } from '@/hooks/useWorkspaceId';
-import type { AnalyticsRange, FormsAnalytics } from '@/types/formsAnalytics';
+import type { AnalyticsRange } from '@/types/formsAnalytics';
 import { useFormsAnalytics } from './useFormsAnalytics';
 import { AnalyticsToolbar } from './AnalyticsToolbar';
 import { AnalyticsSkeleton } from './AnalyticsSkeleton';
-import { KpiStrip } from './KpiStrip';
-import { TrendCard } from './TrendCard';
-import { CalloutsCard } from './CalloutsCard';
-import { PerformanceList } from './PerformanceList';
-import { FunnelCard } from './FunnelCard';
-import { BreakdownCard } from './BreakdownCard';
-import { QualityCard } from './QualityCard';
-import { HeatmapCard } from './HeatmapCard';
-import { label } from './analyticsFormat';
 import classes from './FormAnalytics.module.css';
 
 const RANGES: AnalyticsRange[] = ['7d', '30d', '90d'];
@@ -33,64 +25,6 @@ const REMEMBERED = ['form', 'range'];
 
 function readRange(value: string | null): AnalyticsRange {
   return RANGES.includes(value as AnalyticsRange) ? (value as AnalyticsRange) : '30d';
-}
-
-function Dashboard({
-  data,
-  range,
-  onOpen,
-}: {
-  data: FormsAnalytics;
-  range: AnalyticsRange;
-  onOpen: (id: string) => void;
-}) {
-  return (
-    <div className={classes.stack}>
-      <KpiStrip data={data} range={range} />
-      <div className={classes.split}>
-        <TrendCard daily={data.daily} />
-        <CalloutsCard data={data} />
-      </div>
-      {!data.formId && <PerformanceList forms={data.performance} onOpen={onOpen} />}
-      <div className={classes.thirds}>
-        <FunnelCard data={data} />
-        <BreakdownCard
-          title="Where responses come from"
-          chart="donut"
-          tone="teal"
-          items={data.sources.map((s) => ({ key: s.source, label: s.source, value: s.count }))}
-          empty="No responses in this period."
-        />
-        <BreakdownCard
-          title="Devices"
-          chart="donut"
-          tone="violet"
-          items={data.devices
-            .filter((d) => d.device !== 'unknown')
-            .map((d) => ({ key: d.device, label: label(d.device), value: d.count }))}
-          empty="Devices appear as new responses arrive."
-        />
-      </div>
-      <div className={classes.split}>
-        <HeatmapCard heatmap={data.heatmap} />
-        <QualityCard data={data} />
-      </div>
-      <div className={classes.split}>
-        <BreakdownCard
-          title="Campaigns"
-          tone="orange"
-          items={data.campaigns.map((c) => ({ key: c.campaign, label: c.campaign, value: c.count }))}
-          empty="Add utm_campaign to a form link to see campaigns here."
-        />
-        <BreakdownCard
-          title="Pipeline"
-          tone="emerald"
-          items={data.stages.map((s) => ({ key: s.stage, label: label(s.stage), value: s.count }))}
-          empty="No responses in this period."
-        />
-      </div>
-    </div>
-  );
 }
 
 export default function FormAnalyticsPage() {
@@ -155,10 +89,10 @@ export default function FormAnalyticsPage() {
 
       {loading ? (
         <AnalyticsSkeleton />
-      ) : !data || data.forms.length === 0 ? (
-        <InsightsEmpty />
+      ) : data ? (
+        <InsightsDashboard data={data} range={range} onOpen={(id) => update({ form: id })} />
       ) : (
-        <Dashboard data={data} range={range} onOpen={(id) => update({ form: id })} />
+        <AnalyticsLoadError title="Couldn't load your lead insights" onRetry={refresh} />
       )}
     </div>
   );

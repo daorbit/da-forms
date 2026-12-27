@@ -21,12 +21,22 @@ function hourText(hour: number): string {
   return `${hour % 12 || 12}${hour < 12 ? 'am' : 'pm'}`;
 }
 
-export function HeatmapCard({ heatmap }: { heatmap: FormsAnalytics['heatmap'] }) {
+interface Props {
+  heatmap: FormsAnalytics['heatmap'];
+  sampleNote?: string;
+}
+
+export function HeatmapCard({ heatmap, sampleNote }: Props) {
   const counts = new Map(heatmap.map((c) => [`${c.day}:${c.hour}`, c.count]));
   const max = Math.max(0, ...heatmap.map((c) => c.count));
 
   return (
-    <AnalyticsCard title="When people respond" subtitle="By weekday and hour, in your time zone" tone="indigo">
+    <AnalyticsCard
+      title="When people respond"
+      subtitle="By weekday and hour, in your time zone"
+      tone="indigo"
+      sampleNote={sampleNote}
+    >
       {max === 0 ? (
         <RankEmpty icon={CalendarClockIcon}>No responses in this period.</RankEmpty>
       ) : (

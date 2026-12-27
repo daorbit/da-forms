@@ -20,7 +20,13 @@ const SORTS: { value: SortKey; label: string }[] = [
 const LIMIT = 12;
 const LOW_COMPLETION = 0.15;
 
-export function PerformanceList({ forms, onOpen }: { forms: FormPerformance[]; onOpen: (id: string) => void }) {
+interface Props {
+  forms: FormPerformance[];
+  onOpen: (id: string) => void;
+  sampleNote?: string;
+}
+
+export function PerformanceList({ forms, onOpen, sampleNote }: Props) {
   const [sort, setSort] = useState<SortKey>('responses');
   const rows = useMemo(
     () => [...forms].sort((a, b) => b[sort] - a[sort] || b.responses - a.responses).slice(0, LIMIT),
@@ -30,6 +36,7 @@ export function PerformanceList({ forms, onOpen }: { forms: FormPerformance[]; o
   return (
     <AnalyticsCard
       title="Forms"
+      sampleNote={sampleNote}
       subtitle={`${forms.length.toLocaleString()} in this workspace`}
       actions={<SegmentedTabs size="sm" value={sort} onChange={setSort} data={SORTS} ariaLabel="Sort forms" />}
     >

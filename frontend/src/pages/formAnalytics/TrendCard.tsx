@@ -40,7 +40,7 @@ function TrendTooltip({ active, payload, metric }: TrendTooltipProps) {
   );
 }
 
-export function TrendCard({ daily }: { daily: AnalyticsDay[] }) {
+export function TrendCard({ daily, sampleNote }: { daily: AnalyticsDay[]; sampleNote?: string }) {
   const [metric, setMetric] = useState<Metric>('responses');
   const data = daily.map((day) => ({ date: day.date, value: valueOf(day, metric) }));
   const tickGap = Math.max(1, Math.round(daily.length / 7));
@@ -48,6 +48,7 @@ export function TrendCard({ daily }: { daily: AnalyticsDay[] }) {
   return (
     <AnalyticsCard
       title="Trend"
+      sampleNote={sampleNote}
       subtitle={`${shortDate(daily[0]?.date ?? '')} – ${shortDate(daily[daily.length - 1]?.date ?? '')}`}
       actions={<SegmentedTabs size="sm" value={metric} onChange={setMetric} data={METRICS} ariaLabel="Chart metric" />}
     >

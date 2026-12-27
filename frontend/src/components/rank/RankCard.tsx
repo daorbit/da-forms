@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import type { LucideIcon } from "lucide-react";
+import { BlurredSample } from "@/components/ui/start/BlurredSample";
 import type { RankTone } from "./tones";
 import classes from "./Rank.module.css";
 
@@ -9,6 +10,8 @@ export function RankCard({
   subtitle,
   actions,
   fill = true,
+  sampleNote,
+  footer,
   children,
 }: {
   title: ReactNode;
@@ -16,18 +19,23 @@ export function RankCard({
   subtitle?: ReactNode;
   actions?: ReactNode;
   fill?: boolean;
+  sampleNote?: string;
+  footer?: ReactNode;
   children: ReactNode;
 }) {
+  const note = sampleNote ?? subtitle;
+
   return (
     <section className={classes.card} data-tone={tone} data-fill={fill || undefined}>
       <header className={classes.head}>
         <div className={classes.headText}>
           <h3 className={classes.title}>{title}</h3>
-          {subtitle && <p className={classes.subtitle}>{subtitle}</p>}
+          {note && <p className={classes.subtitle}>{note}</p>}
         </div>
-        {actions && <div className={classes.actions}>{actions}</div>}
+        {actions && !sampleNote && <div className={classes.actions}>{actions}</div>}
       </header>
-      {children}
+      {sampleNote ? <BlurredSample>{children}</BlurredSample> : children}
+      {footer}
     </section>
   );
 }

@@ -13,11 +13,12 @@ function isTyping(target: EventTarget | null): boolean {
   return ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName);
 }
 
-export function useCalendarShortcuts(handlers: Handlers) {
+export function useCalendarShortcuts(handlers: Handlers, enabled = true) {
   const ref = useRef(handlers);
   ref.current = handlers;
 
   useEffect(() => {
+    if (!enabled) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.metaKey || event.ctrlKey || event.altKey || isTyping(event.target)) return;
       const h = ref.current;
@@ -47,5 +48,5 @@ export function useCalendarShortcuts(handlers: Handlers) {
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, []);
+  }, [enabled]);
 }

@@ -63,45 +63,6 @@
 .fill[data-width='half'] { width: 46%; }
 .fill[data-width='third'] { width: 28%; }
 
-.heat {
-  display: grid;
-  grid-template-columns: repeat(8, minmax(0, 1fr));
-  gap: 4px;
-  width: 100%;
-}
-
-.heatCell {
-  aspect-ratio: 1;
-  border-radius: 4px;
-  background: color-mix(in srgb, var(--text) 8%, transparent);
-}
-
-.heatCell[data-level='1'] { background: color-mix(in srgb, var(--accent) 28%, transparent); }
-.heatCell[data-level='2'] { background: color-mix(in srgb, var(--accent) 55%, transparent); }
-.heatCell[data-level='3'] { background: var(--accent); }
-
-.stages {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 8px;
-}
-
-.stage {
-  padding: 5px 11px;
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  background: var(--surface);
-  font-size: 11.5px;
-  font-weight: 500;
-  color: var(--text-2);
-}
-
-.stage[data-step='2'] {
-  border-color: color-mix(in srgb, var(--green) 45%, var(--border));
-  color: var(--green);
-}
-
 .form {
   display: flex;
   flex-direction: column;

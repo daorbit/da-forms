@@ -7,12 +7,13 @@ interface Props {
   subtitle?: ReactNode;
   actions?: ReactNode;
   tone?: RankTone;
+  sampleNote?: string;
   children: ReactNode;
 }
 
-export function AnalyticsCard({ title, subtitle, actions, tone = 'blue', children }: Props) {
+export function AnalyticsCard({ title, subtitle, actions, tone = 'blue', sampleNote, children }: Props) {
   return (
-    <RankCard title={title} subtitle={subtitle} actions={actions} tone={tone}>
+    <RankCard title={title} subtitle={subtitle} actions={actions} tone={tone} sampleNote={sampleNote}>
       {children}
     </RankCard>
   );

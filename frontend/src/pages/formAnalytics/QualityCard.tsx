@@ -3,7 +3,7 @@ import { AnalyticsCard } from './AnalyticsCard';
 import { duration, share } from './analyticsFormat';
 import classes from './FormAnalytics.module.css';
 
-export function QualityCard({ data }: { data: FormsAnalytics }) {
+export function QualityCard({ data, sampleNote }: { data: FormsAnalytics; sampleNote?: string }) {
   const total = data.stages.reduce((n, s) => n + s.count, 0);
   const won = data.stages.find((s) => s.stage === 'won')?.count ?? 0;
   const handled = data.stages.filter((s) => s.stage !== 'new').reduce((n, s) => n + s.count, 0);
@@ -22,7 +22,11 @@ export function QualityCard({ data }: { data: FormsAnalytics }) {
   ];
 
   return (
-    <AnalyticsCard title="Lead quality" subtitle="Pipeline stage and score of responses in this period">
+    <AnalyticsCard
+      title="Lead quality"
+      subtitle="Pipeline stage and score of responses in this period"
+      sampleNote={sampleNote}
+    >
       <div className={classes.facts}>
         {facts.map((fact) => (
           <div key={fact.key} className={classes.fact}>

@@ -11,10 +11,10 @@ const ICONS: Record<CalloutTone, typeof InfoIcon> = {
   neutral: InfoIcon,
 };
 
-export function CalloutsCard({ data }: { data: FormsAnalytics }) {
+export function CalloutsCard({ data, sampleNote }: { data: FormsAnalytics; sampleNote?: string }) {
   const callouts = analyticsCallouts(data);
   return (
-    <AnalyticsCard title="Worth a look" subtitle="Worked out from the numbers on this page">
+    <AnalyticsCard title="Worth a look" subtitle="Worked out from the numbers on this page" sampleNote={sampleNote}>
       {callouts.length === 0 ? (
         <RankEmpty icon={LightbulbIcon}>Nothing stands out yet. Check back once more responses arrive.</RankEmpty>
       ) : (

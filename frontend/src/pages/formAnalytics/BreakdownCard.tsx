@@ -20,16 +20,26 @@ interface Props {
   chart?: 'list' | 'donut';
   tone?: RankTone;
   totalLabel?: string;
+  sampleNote?: string;
 }
 
 const LIMIT = 6;
 
-export function BreakdownCard({ title, subtitle, items, empty, chart = 'list', tone, totalLabel = 'Responses' }: Props) {
+export function BreakdownCard({
+  title,
+  subtitle,
+  items,
+  empty,
+  chart = 'list',
+  tone,
+  totalLabel = 'Responses',
+  sampleNote,
+}: Props) {
   const total = items.reduce((n, item) => n + item.value, 0);
   const summary = total ? `${compact(total)} total · ${items.length} ${items.length === 1 ? 'item' : 'items'}` : undefined;
 
   return (
-    <AnalyticsCard title={title} subtitle={subtitle ?? summary} tone={tone}>
+    <AnalyticsCard title={title} subtitle={subtitle ?? summary} tone={tone} sampleNote={sampleNote}>
       {total === 0 ? (
         <RankEmpty icon={InboxIcon}>{empty}</RankEmpty>
       ) : chart === 'donut' ? (
